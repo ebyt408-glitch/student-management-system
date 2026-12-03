@@ -23,3 +23,5 @@ This project is a Student Management System developed for Ambo University, Wolis
 
 ## Purpose
 To manage student information easily and efficiently.
+## project screenshot 
+![Student Management Ssystem](home.png)
