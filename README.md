@@ -1,0 +1,25 @@
+# Ambo University Student Management System
+
+## Developer
+Ebise Temesgen
+
+## Project Description
+This project is a Student Management System developed for Ambo University, Woliso Campus.
+
+## Technologies Used
+- HTML
+- CSS
+- JavaScript
+- PHP
+- MySQL
+
+## Main Features
+- Admin Login and Logout
+- Register Students
+- View Students
+- Search Students
+- Edit Student Information
+- Delete Student Records
+
+## Purpose
+To manage student information easily and efficiently.
