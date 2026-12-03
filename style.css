@@ -1,0 +1,473 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fa;
+    color: #263445;
+}
+
+/* HEADER */
+header {
+    background: #102b4c;
+    color: white;
+    text-align: center;
+    padding: 45px 20px;
+    border-bottom: 5px solid #d4af37;
+}
+
+header h1 {
+    font-size: 34px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+header p {
+    color: #e3c66b;
+    font-size: 18px;
+}
+
+/* NAVIGATION */
+nav {
+    background: #173b68;
+    padding: 20px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 16px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #e3c66b;
+}
+
+/* MAIN */
+main {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+main > h2 {
+    color: #102b4c;
+    font-size: 29px;
+    margin-bottom: 15px;
+}
+
+main > p {
+    color: #667085;
+    line-height: 1.7;
+    margin-bottom: 45px;
+}
+
+/* DASHBOARD */
+.dashboard {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 28px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* CARDS */
+.dashboard-card {
+    background: white;
+    width: 270px;
+    padding: 35px 22px;
+    border-radius: 12px;
+    border-top: 5px solid #d4af37;
+    box-shadow: 0 5px 18px rgba(16,43,76,0.10);
+    transition: 0.3s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px rgba(16,43,76,0.18);
+}
+
+.dashboard-card h3 {
+    color: #102b4c;
+    font-size: 21px;
+    margin-bottom: 16px;
+}
+
+.dashboard-card h2 {
+    color: #b38b20;
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.dashboard-card p {
+    color: #667085;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+/* BUTTONS */
+.dashboard-card a {
+    display: inline-block;
+    background: #102b4c;
+    color: white;
+    padding: 13px 24px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.dashboard-card a:hover {
+    background: #d4af37;
+    color: #102b4c;
+}
+
+/* FOOTER */
+footer {
+    background: #102b4c;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 55px;
+    border-top: 4px solid #d4af37;
+}
+
+@media (max-width: 600px) {
+    nav a {
+        display: inline-block;
+        margin: 10px;
+    }
+
+    header h1 {
+        font-size: 26px;
+    }
+
+    .dashboard-card {
+        width: 100%;
+        max-width: 350px;
+    }
+}
+/* REGISTRATION PAGE */
+
+.register-main {
+    padding: 50px 20px;
+}
+
+.register-container {
+    background: white;
+    max-width: 550px;
+    margin: auto;
+    padding: 35px;
+    border-radius: 12px;
+    border-top: 5px solid #d4af37;
+    box-shadow: 0 5px 20px rgba(16,43,76,0.12);
+}
+
+.register-container h2 {
+    color: #102b4c;
+    margin-bottom: 10px;
+}
+
+.register-container > p {
+    color: #667085;
+    margin-bottom: 25px;
+}
+
+.register-container form {
+    text-align: left;
+}
+
+.register-container label {
+    display: block;
+    color: #102b4c;
+    font-weight: bold;
+    margin: 17px 0 8px;
+}
+
+.register-container input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccd3dd;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.register-container input:focus {
+    outline: none;
+    border: 2px solid #d4af37;
+}
+
+.register-container button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 25px;
+    background: #102b4c;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.register-container button:hover {
+    background: #d4af37;
+    color: #102b4c;
+}
+
+.back-home {
+    display: inline-block;
+    margin-top: 20px;
+    color: #173b68;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.success-message {
+    background: #e7f5eb;
+    color: #176b35 !important;
+    padding: 12px;
+    border-radius: 6px;
+}
+/* VIEW STUDENTS PAGE */
+
+.students-main {
+    padding: 50px 20px;
+}
+
+.students-heading h2 {
+    color: #102b4c;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.students-heading p {
+    color: #667085;
+    margin-bottom: 30px;
+}
+
+.students-actions {
+    max-width: 1200px;
+    margin: 0 auto 25px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.add-student,
+.logout-button {
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.add-student {
+    background: #102b4c;
+    color: white;
+}
+
+.logout-button {
+    background: #d4af37;
+    color: #102b4c;
+}
+
+.table-container {
+    max-width: 1200px;
+    margin: auto;
+    overflow-x: auto;
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 5px 18px rgba(16,43,76,0.10);
+}
+
+.table-container table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+}
+
+.table-container th {
+    background: #102b4c;
+    color: white;
+    padding: 16px;
+}
+
+.table-container td {
+    padding: 14px;
+    border-bottom: 1px solid #e1e5eb;
+}
+
+.table-container tr:hover {
+    background: #f4f6fa;
+}
+
+.edit-button,
+.delete-button {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 3px;
+}
+
+.edit-button {
+    background: #d4af37;
+    color: #102b4c;
+}
+
+.delete-button {
+    background: #a83232;
+    color: white;
+}
+
+@media (max-width: 600px) {
+    .students-actions {
+        flex-direction: column;
+    }
+
+    .students-actions a {
+        text-align: center;
+    }
+}
+<?php
+include 'db.php';
+
+$result = null;
+$searched = false;
+$keyword = "";
+
+if (isset($_POST['search'])) {
+
+    $keyword = trim($_POST['keyword']);
+    $searched = true;
+
+    $sql = "SELECT * FROM student
+            WHERE student_name LIKE ?
+            OR Student_id LIKE ?";
+
+    $stmt = mysqli_prepare($conn, $sql);
+
+    $search_term = "%" . $keyword . "%";
+
+    mysqli_stmt_bind_param(
+        $stmt,
+        "ss",
+        $search_term,
+        $search_term
+    );
+
+    mysqli_stmt_execute($stmt);
+
+    $result = mysqli_stmt_get_result($stmt);
+}
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Student - Ambo University</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>AMBO UNIVERSITY</h1>
+    <p>Student Management System</p>
+</header>
+
+<nav>
+    <a href="index.php">Home</a>
+    <a href="register.php">Register Student</a>
+    <a href="students.php">View Students</a>
+    <a href="search.php">Search Student</a>
+</nav>
+
+<main class="search-main">
+
+    <div class="search-container">
+
+        <h2>Search Student</h2>
+
+        <p>Find student information by Name or Student ID</p>
+
+        <form method="POST">
+
+            <input
+                type="text"
+                name="keyword"
+                placeholder="Enter Student Name or ID"
+                value="<?php echo htmlspecialchars($keyword); ?>"
+                required
+            >
+
+            <button type="submit" name="search">
+                Search Student
+            </button>
+
+        </form>
+
+    </div>
+
+    <?php if ($searched) { ?>
+
+        <div class="search-results">
+
+            <h2>Search Results</h2>
+
+            <?php if (mysqli_num_rows($result) > 0) { ?>
+
+                <?php while ($row = mysqli_fetch_assoc($result)) { ?>
+
+                    <div class="student-result-card">
+
+                        <h3>
+                            <?php echo htmlspecialchars($row['student_name']); ?>
+                        </h3>
+
+                        <p>
+                            <strong>Student ID:</strong>
+                            <?php echo htmlspecialchars($row['Student_id']); ?>
+                        </p>
+
+                        <p>
+                            <strong>Department:</strong>
+                            <?php echo htmlspecialchars($row['Department']); ?>
+                        </p>
+
+                        <p>
+                            <strong>Email:</strong>
+                            <?php echo htmlspecialchars($row['email']); ?>
+                        </p>
+
+                    </div>
+
+                <?php } ?>
+
+            <?php } else { ?>
+
+                <p class="not-found">Student Not Found!</p>
+
+            <?php } ?>
+
+        </div>
+
+    <?php } ?>
+
+</main>
+
+<footer>
+    <p>© 2026 Ambo University | Student Management System</p>
+</footer>
+
+</body>
+</html>
