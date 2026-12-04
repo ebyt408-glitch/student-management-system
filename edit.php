@@ -1,12 +1,30 @@
 <?php
 include 'db.php';
 
-$id = $_GET['id'];
+if (!isset($_GET['id']) || !is_numeric($_GET['id'])) {
+    die("Invalid Student ID. Please select a student from the list.");
+}
 
-$sql = "SELECT * FROM student WHERE id = $id";
-$result = mysqli_query($conn, $sql);
+$id = (int) $_GET['id'];
 
+$sql = "SELECT id, student_name, student_id, department, email
+        FROM student WHERE id = ?";
+
+$stmt = mysqli_prepare($conn, $sql);
+
+if (!$stmt) {
+    die("Prepare Error: " . mysqli_error($conn));
+}
+
+mysqli_stmt_bind_param($stmt, "i", $id);
+mysqli_stmt_execute($stmt);
+
+$result = mysqli_stmt_get_result($stmt);
 $row = mysqli_fetch_assoc($result);
+
+if (!$row) {
+    die("Student not found.");
+}
 ?>
 
 <!DOCTYPE html>
@@ -21,23 +39,24 @@ $row = mysqli_fetch_assoc($result);
 
 <form method="POST" action="update.php">
 
-    <input type="hidden" name="id" value="<?php echo $row['id']; ?>">
+    <input type="hidden" name="id"
+    value="<?php echo htmlspecialchars($row['id']); ?>">
 
     Student Name:
     <input type="text" name="student_name"
-    value="<?php echo $row['student_name']; ?>"><br><br>
+    value="<?php echo htmlspecialchars($row['student_name']); ?>"><br><br>
 
     Student ID:
     <input type="text" name="student_id"
-    value="<?php echo $row['Student_id']; ?>"><br><br>
+    value="<?php echo htmlspecialchars($row['student_id']); ?>"><br><br>
 
     Department:
     <input type="text" name="department"
-    value="<?php echo $row['Department']; ?>"><br><br>
+    value="<?php echo htmlspecialchars($row['department']); ?>"><br><br>
 
     Email:
     <input type="email" name="email"
-    value="<?php echo $row['email']; ?>"><br><br>
+    value="<?php echo htmlspecialchars($row['email']); ?>"><br><br>
 
     <button type="submit" name="update">Update Student</button>
 

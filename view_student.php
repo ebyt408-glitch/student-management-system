@@ -32,6 +32,7 @@ if (!$result) {
             <th>Student ID</th>
             <th>Department</th>
             <th>Email</th>
+            <th>Action</th>
         </tr>
 
         <?php while ($row = mysqli_fetch_assoc($result)) { ?>
@@ -41,6 +42,16 @@ if (!$result) {
             <td><?php echo htmlspecialchars($row['student_id']); ?></td>
             <td><?php echo htmlspecialchars($row['department']); ?></td>
             <td><?php echo htmlspecialchars($row['email']); ?></td>
+
+            <td>
+                <a href="edit.php?id=<?php echo $row['id']; ?>">Edit</a>
+
+                |
+                <a href="delete.php?id=<?php echo $row['id']; ?>"
+                   onclick="return confirm('Are you sure you want to delete this student?');">
+                   Delete
+                </a>
+            </td>
         </tr>
         <?php } ?>
 
