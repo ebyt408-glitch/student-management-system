@@ -5,33 +5,39 @@ $message = "";
 
 if (isset($_POST['register'])) {
 
-    $student_name = $_POST['student_name'];
-    $student_id = $_POST['student_id'];
-    $department = $_POST['department'];
-    $email = $_POST['email'];
+    $student_name = trim($_POST['student_name']);
+    $student_id = trim($_POST['student_id']);
+    $department = trim($_POST['department']);
+    $email = trim($_POST['email']);
 
     $sql = "INSERT INTO student
-            (student_name, Student_id, Department, email)
+            (student_name, student_id, department, email)
             VALUES (?, ?, ?, ?)";
 
     $stmt = mysqli_prepare($conn, $sql);
 
-    mysqli_stmt_bind_param(
-        $stmt,
-        "ssss",
-        $student_name,
-        $student_id,
-        $department,
-        $email
-    );
+    if ($stmt) {
 
-    if (mysqli_stmt_execute($stmt)) {
-        $message = "Student Registered Successfully!";
+        mysqli_stmt_bind_param(
+            $stmt,
+            "ssss",
+            $student_name,
+            $student_id,
+            $department,
+            $email
+        );
+
+        if (mysqli_stmt_execute($stmt)) {
+            $message = "Student Registered Successfully!";
+        } else {
+            $message = "Registration Failed: " . mysqli_stmt_error($stmt);
+        }
+
+        mysqli_stmt_close($stmt);
+
     } else {
-        $message = "Registration Failed!";
+        $message = "SQL Error: " . mysqli_error($conn);
     }
-
-    mysqli_stmt_close($stmt);
 }
 ?>
 
@@ -51,7 +57,7 @@ if (isset($_POST['register'])) {
 <nav>
     <a href="index.php">Home</a>
     <a href="register.php">Register Student</a>
-    <a href="students.php">View Students</a>
+    <a href="view_students.php">View Students</a>
     <a href="search.php">Search Student</a>
 </nav>
 

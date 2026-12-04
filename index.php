@@ -1,17 +1,39 @@
 <?php
 include 'db.php';
 
+// Total students
 $sql = "SELECT COUNT(*) AS total FROM student";
 $result = mysqli_query($conn, $sql);
-$row = mysqli_fetch_assoc($result);
-$total_students = $row['total'];
 
+$total_students = 0;
+
+if ($result) {
+    $row = mysqli_fetch_assoc($result);
+    $total_students = $row['total'];
+}
+
+// Total IT students
 $sql2 = "SELECT COUNT(*) AS total_it
          FROM student
-         WHERE Department = 'Information Technology'";
-$result2 = mysqli_query($conn, $sql2);
-$row2 = mysqli_fetch_assoc($result2);
-$total_it = $row2['total_it'];
+         WHERE department = ?";
+
+$stmt = mysqli_prepare($conn, $sql2);
+
+$total_it = 0;
+
+if ($stmt) {
+    $department = "Information Technology";
+
+    mysqli_stmt_bind_param($stmt, "s", $department);
+    mysqli_stmt_execute($stmt);
+
+    $result2 = mysqli_stmt_get_result($stmt);
+    $row2 = mysqli_fetch_assoc($result2);
+
+    $total_it = $row2['total_it'];
+
+    mysqli_stmt_close($stmt);
+}
 ?>
 
 <!DOCTYPE html>
@@ -30,12 +52,13 @@ $total_it = $row2['total_it'];
 <nav>
     <a href="index.php">Home</a>
     <a href="register.php">Register Student</a>
-    <a href="students.php">View Students</a>
+    <a href="view_students.php">View Students</a>
     <a href="search.php">Search Student</a>
     <a href="login.php">Admin Login</a>
 </nav>
 
 <main>
+
     <h2>Welcome to Ambo University</h2>
 
     <p>
@@ -54,7 +77,7 @@ $total_it = $row2['total_it'];
         <div class="dashboard-card">
             <h3>View Students</h3>
             <p>See registered student information.</p>
-            <a href="students.php">View Now</a>
+            <a href="view_students.php">View Now</a>
         </div>
 
         <div class="dashboard-card">
@@ -76,6 +99,7 @@ $total_it = $row2['total_it'];
         </div>
 
     </div>
+
 </main>
 
 <footer>
